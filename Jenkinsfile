@@ -1,44 +1,30 @@
 pipeline {
     agent any
- 
     stages {
- 
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
- 
         stage('Install Dependencies') {
             steps {
-                sh 'npm ci'
+                bat 'npm install'
             }
         }
- 
-        stage('Install Playwright Browsers') {
+        stage('Install Browsers') {
             steps {
-                sh 'npx playwright install'
+                bat 'npx playwright install'
             }
         }
- 
-        stage('Run Playwright Tests') {
+        stage('Run Tests') {
             steps {
-                sh 'npx playwright test'
+                bat 'npx playwright test'
             }
         }
     }
- 
     post {
         always {
             archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
-        }
- 
-        success {
-            echo 'Playwright tests passed successfully.'
-        }
- 
-        failure {
-            echo 'Playwright tests failed.'
         }
     }
 }
